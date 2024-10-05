@@ -44,7 +44,7 @@ export const signup = async (req, res, next) => {
     newUser.password = undefined;
     res.status(201).json({
       status: 'success',
-      newUser,
+      user: newUser,
     });
   } catch (err) {
     console.error('Error in signup controller', err.message);
