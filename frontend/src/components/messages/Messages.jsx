@@ -2,9 +2,13 @@ import { useEffect, useRef } from 'react';
 import useGetMessages from '../../hooks/useGetMessages';
 import MessageSkeleton from '../skeletons/MessageSkeleton';
 import Message from './Message';
+import useListenMessages from '../../hooks/useListenMessages';
 
 function Messages() {
   const { isLoading, messages } = useGetMessages();
+
+  useListenMessages();
+
   const lastMessageRef = useRef();
 
   useEffect(

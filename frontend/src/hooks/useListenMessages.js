@@ -1,0 +1,25 @@
+import { useEffect } from 'react';
+import { useSocketContext } from '../context/SocketContext';
+import useConversation from '../zustand/useConversation';
+import notificationSound from '../assets/sounds/notification.mp3';
+
+export default function useListenMessages() {
+  const { socket } = useSocketContext();
+  const { messages, setMessages } = useConversation();
+
+  useEffect(
+    function () {
+      socket.on('new-message', (newMessage) => {
+        newMessage.shouldShake = true;
+
+        const sound = new Audio(notificationSound);
+        sound.play();
+
+        setMessages([...messages, newMessage]);
+      });
+
+      return () => socket.off('new-message');
+    },
+    [socket, messages, setMessages],
+  );
+}

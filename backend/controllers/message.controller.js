@@ -1,5 +1,6 @@
 import Conversation from '../models/conversation.model.js';
 import Message from '../models/message.model.js';
+import { getReceiverSocketId, io } from '../socket/socket.js';
 
 export const sendMessage = async (req, res) => {
   try {
@@ -25,6 +26,13 @@ export const sendMessage = async (req, res) => {
 
     conversation.messages.push(newMessage.id);
     await conversation.save();
+
+    // Send event to the receiver if it is online
+    // io.to(<socket_id>) is used to send events to specific client
+    const receiverSocketId = getReceiverSocketId(receiverId);
+    if (receiverSocketId) {
+      io.to(receiverSocketId).emit('new-message', newMessage);
+    }
 
     res.status(201).json({
       status: 'success',

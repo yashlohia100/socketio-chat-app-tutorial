@@ -14,6 +14,10 @@ const io = new Server(server, {
 // { userId: socketId }
 const userSocketMap = {};
 
+export const getReceiverSocketId = (receiverId) => {
+  return userSocketMap[receiverId];
+};
+
 io.on('connection', (socket) => {
   console.log('A user connected', socket.id);
 
@@ -32,4 +36,4 @@ io.on('connection', (socket) => {
   });
 });
 
-export { app, server };
+export { app, server, io };
