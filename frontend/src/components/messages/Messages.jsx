@@ -1,23 +1,35 @@
+import { useEffect, useRef } from 'react';
+import useGetMessages from '../../hooks/useGetMessages';
+import MessageSkeleton from '../skeletons/MessageSkeleton';
 import Message from './Message';
 
 function Messages() {
+  const { isLoading, messages } = useGetMessages();
+  const lastMessageRef = useRef();
+
+  useEffect(
+    function () {
+      setTimeout(() => {
+        lastMessageRef.current?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    },
+    [messages],
+  );
+
   return (
     <div className="flex-1 overflow-auto px-4">
-      <Message />
-      <Message />
-      <Message />
-      <Message />
-      <Message />
-      <Message />
-      <Message />
-      <Message />
-      <Message />
-      <Message />
-      <Message />
-      <Message />
-      <Message />
-      <Message />
-      <Message />
+      {isLoading &&
+        [...Array(3)].map((_, idx) => <MessageSkeleton key={idx} />)}
+
+      {!isLoading && messages.length === 0 && (
+        <p className="text-center">Send a message to start the conversation</p>
+      )}
+
+      {!isLoading &&
+        messages.length > 0 &&
+        messages.map((message) => (
+          <Message key={message._id} message={message} />
+        ))}
     </div>
   );
 }
